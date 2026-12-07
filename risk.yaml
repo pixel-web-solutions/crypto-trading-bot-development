@@ -1,0 +1,16 @@
+# risk.yaml: read-only for the strategy process
+account:
+  max_gross_exposure_usd: 50000
+  max_daily_loss_usd: 1500        # stop trading for the day past this
+  max_drawdown_pct: 8             # freeze and page a human past this
+per_order:
+  max_notional_usd: 5000
+  max_slippage_bps: 15            # reject if expected fill is worse
+  price_band_pct: 2               # reject orders far from mark price
+rate_limits:
+  max_orders_per_minute: 60
+venues:
+  stale_feed_seconds: 5           # no new orders on a stale feed
+kill_switch:
+  on_reconciliation_mismatch: true
+  on_api_error_burst: 10          # errors within 60 seconds
